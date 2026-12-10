@@ -36,7 +36,7 @@
       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.55'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='410' height='410'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.8 -.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
   .grain::after{content:"";position:absolute;inset:0;mix-blend-mode:soft-light;opacity:.7;
-    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.006 .009' numOctaves='5' seed='5'/><feColorMatrix values='0 0 0 0 .9  0 0 0 0 .9  0 0 0 0 1  1.4 0 0 0 -.3'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");background-size:900px 900px}
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.006 .009' numOctaves='5' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .9  0 0 0 0 .9  0 0 0 0 1  1.4 0 0 0 -.3'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");background-size:900px 900px}
   #fx{position:fixed;inset:0;z-index:1;pointer-events:none}
   .wrap{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:0 20px}
   section.block{position:relative;z-index:2;padding:90px 20px;max-width:900px;margin:0 auto}
@@ -44,7 +44,7 @@
   .sub{text-align:center;color:#a9b2f0;font-size:.85rem;margin-bottom:38px;letter-spacing:.2em;text-transform:uppercase}
 
   /* GATE */
-  #gate{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 45%,#2d2f8f 0,#090b34 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity 1s, visibility 1s}
+  #gate{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 45%,rgba(40,44,150,.10) 0,rgba(6,8,34,.50) 90%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s, visibility .6s}
   #gate.gone{opacity:0;visibility:hidden}
   .signal{width:90px;height:90px;border-radius:50%;border:2px solid var(--yel);position:relative;margin-bottom:28px;display:grid;place-items:center;font-size:2rem;color:var(--yel);box-shadow:0 0 40px rgba(246,226,122,.5)}
   .signal::before,.signal::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--yel);animation:ping 2s infinite}
@@ -73,20 +73,23 @@
   .title .t1{display:block;font-size:clamp(2.6rem,10.5vw,6.2rem);background:linear-gradient(180deg,#fffbe9 0,#ffeaa0 38%,#ffbf3e 72%,#c27410 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(255,200,80,.5))}
   .title .t2{display:block;font-size:clamp(3.4rem,15vw,9.5rem);color:#fff;text-shadow:0 0 22px #ffd36a,0 0 70px rgba(255,190,70,.6),0 3px 0 #7a5410;letter-spacing:.09em}
   .tagline{font-family:'Oswald';font-weight:300;letter-spacing:.42em;text-transform:uppercase;font-size:clamp(.7rem,2.2vw,1rem);margin-top:16px;color:#f3ecff;text-shadow:0 0 14px rgba(0,0,0,.8)}
-  .stage{position:relative;width:min(470px,74vw);margin-top:6px;will-change:transform;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+  .stage{position:fixed;left:0;top:0;z-index:30;pointer-events:none;will-change:transform;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;transition:opacity 1.4s ease .6s}
+  .stageSlot{width:min(470px,74vw);height:calc(min(470px,74vw) + 46px);margin-top:6px}
+  body.pre .stage{opacity:0}
+  #cageBack,#rockyBody{pointer-events:auto}
   .stage:active{cursor:grabbing}
-  .bubble{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:700 clamp(1.5rem,5vw,2.1rem) 'Gaegu',cursive;color:#fff;text-shadow:0 0 16px rgba(255,255,255,.55),0 2px 8px rgba(0,0,0,.5);z-index:5;white-space:nowrap;letter-spacing:.03em;pointer-events:none}
+  .bubble{position:absolute;left:50%;bottom:calc(100% - var(--pt,40px) + 2px);transform:translateX(calc(-50% + var(--sh,0px)));font:700 2rem 'Gaegu',cursive;font-size:var(--bf,32px);line-height:1.05;color:#fff;text-shadow:0 0 16px rgba(255,255,255,.55),0 2px 8px rgba(0,0,0,.6);z-index:5;width:max-content;max-width:var(--bw,440px);text-align:center;letter-spacing:.03em;pointer-events:none}
   .bubble::before{content:"“ "}.bubble::after{content:" ”"}
   .bubble.pop{animation:pop .35s}
-  @keyframes pop{0%{transform:translateX(-50%) scale(.85)}60%{transform:translateX(-50%) scale(1.08)}100%{transform:translateX(-50%) scale(1)}}
-  #rocky{width:100%;height:auto;overflow:visible;cursor:pointer;margin-top:40px;filter:drop-shadow(0 0 30px rgba(246,226,122,.22))}
+  @keyframes pop{0%{transform:translateX(calc(-50% + var(--sh,0px))) scale(.85)}60%{transform:translateX(calc(-50% + var(--sh,0px))) scale(1.08)}100%{transform:translateX(calc(-50% + var(--sh,0px))) scale(1)}}
+  #rocky{width:100%;height:auto;overflow:visible;margin-top:var(--pt,40px);pointer-events:none;filter:drop-shadow(0 0 30px rgba(246,226,122,.22))}
   #rockyBody{animation:bob 3.6s ease-in-out infinite}
   @keyframes bob{50%{transform:translateY(-5px)}}
   #armR{transform-origin:248px 196px;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
   #armR.bump{transform:rotate(-26deg) translate(14px,-6px)}
   #armL{transform-origin:152px 196px;animation:wave 2.2s ease-in-out infinite}
   @keyframes wave{50%{transform:rotate(8deg)}}
-  .vent{fill:#9a6420}
+  .vent{fill:#3b2209}
   #rocky.talk .vent{animation:vent .3s infinite alternate}
   #rocky.talk{animation:glowtalk .5s ease-in-out 2}
   @keyframes vent{to{fill:#fff3b0;filter:drop-shadow(0 0 6px #ffe58a)}}
@@ -137,7 +140,7 @@
   .credits .rel{font-family:'Bebas Neue';font-size:1.3rem;letter-spacing:.4em;color:var(--gold);text-shadow:0 0 16px rgba(255,200,80,.6)}
 
   /* ---- Intro: Eridian translation ---- */
-  #intro{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 45%,rgba(40,44,140,.88),rgba(6,8,34,.97) 75%);opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
+  #intro{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 45%,rgba(40,44,140,.25),rgba(6,8,34,.62) 85%);opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
   #intro.on{opacity:1;visibility:visible}
   .eq{display:flex;gap:7px;height:64px;align-items:flex-end}
   .eq i{width:9px;height:100%;border-radius:5px;background:linear-gradient(#fff6bd,var(--yel));box-shadow:0 0 12px rgba(246,226,122,.7);transform-origin:bottom;animation:eq .5s ease-in-out infinite alternate}
@@ -152,6 +155,8 @@
   .heroin>*{transition:opacity 1.4s ease}
   .title,.tagline{transition:opacity 1.4s ease,transform 1.4s ease}
   .heroin>:nth-child(2){transition-delay:.35s}.heroin>:nth-child(3){transition-delay:.7s}.heroin>:nth-child(4){transition-delay:1s}
+  header#hero,section.block,.credits{transition:opacity 1.2s ease}
+  body.pre header#hero,body.pre section.block,body.pre .credits{opacity:0;pointer-events:none}
   body.pre .heroin>*{opacity:0}
   body.pre .title,body.pre .tagline{transform:translateY(24px)}
   .hint{width:100%;font:400 1.15rem 'Gaegu';color:#cdd2ff;margin-top:2px}
@@ -226,42 +231,7 @@
     <h1 class="title"><span class="t1">Happy Birthday</span><span class="t2">SHUBHUUU</span></h1>
     <div class="tagline">One friend. One 23rd birthday. Infinite amaze.</div>
 
-    <div class="stage">
-      <div class="bubble" id="bubble">Amaze! Amaze! Amaze!</div>
-      <svg id="rocky" viewBox="0 0 400 400" aria-label="Rocky the Eridian inside his crystal cage">
-        <defs><filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter></defs>
-        <ellipse cx="200" cy="392" rx="110" ry="6" fill="#000" opacity=".35"/>
-        <g id="cageBack"></g>
-
-        <!-- Rocky: flat golden stone, arms up, legs bent -->
-        <g id="rockyBody" stroke-linecap="round" stroke-linejoin="round">
-          <!-- legs -->
-          <g fill="none">
-            <polyline points="162,246 122,272 142,318" stroke="#b07224" stroke-width="22"/><polyline points="162,246 122,272 142,318" stroke="#dca552" stroke-width="17"/>
-            <polyline points="238,246 278,272 258,318" stroke="#b07224" stroke-width="22"/><polyline points="238,246 278,272 258,318" stroke="#dca552" stroke-width="17"/>
-            <polyline points="200,250 200,292 210,322" stroke="#b07224" stroke-width="22"/><polyline points="200,250 200,292 210,322" stroke="#dca552" stroke-width="17"/>
-          </g>
-          <!-- left arm -->
-          <g id="armL" fill="none">
-            <polyline points="152,196 112,176 118,122" stroke="#b07224" stroke-width="24"/><polyline points="152,196 112,176 118,122" stroke="#dca552" stroke-width="19"/>
-            <g stroke="#b07224" stroke-width="9"><line x1="118" y1="122" x2="104" y2="100"/><line x1="118" y1="122" x2="120" y2="96"/><line x1="118" y1="122" x2="134" y2="102"/></g>
-          </g>
-          <!-- body -->
-          <path d="M150 160 Q150 148 164 148 L236 148 Q250 148 250 160 L254 232 Q254 248 238 248 L162 248 Q146 248 146 232Z" fill="#dca552" stroke="#b07224" stroke-width="4"/>
-          <path d="M158 160 Q158 154 166 154 L200 154 L198 238 L160 238Z" fill="#efc178" opacity=".55"/>
-          <path d="M236 154 L246 160 L250 232 L236 240Z" fill="#b07224" opacity=".4"/>
-          <g stroke="#b07224" stroke-width="2.5" fill="none" opacity=".7"><path d="M164 192 L236 186"/><path d="M200 154 L196 246"/></g>
-          <g><rect class="vent" x="170" y="160" width="7" height="16" rx="3.5"/><rect class="vent" x="186" y="158" width="7" height="18" rx="3.5"/><rect class="vent" x="206" y="158" width="7" height="18" rx="3.5"/><rect class="vent" x="222" y="160" width="7" height="16" rx="3.5"/></g>
-          <!-- right arm (fist bump) -->
-          <g id="armR" fill="none">
-            <polyline points="248,196 288,176 282,122" stroke="#b07224" stroke-width="24"/><polyline points="248,196 288,176 282,122" stroke="#dca552" stroke-width="19"/>
-            <g stroke="#b07224" stroke-width="9"><line x1="282" y1="122" x2="296" y2="100"/><line x1="282" y1="122" x2="280" y2="96"/><line x1="282" y1="122" x2="266" y2="102"/></g>
-          </g>
-        </g>
-
-        <g id="cage"></g>
-      </svg>
-    </div>
+    <div class="stageSlot"></div>
 
     <div class="fistwrap">
       <button class="btn" id="bump">👊 Fist my bump</button>
@@ -327,7 +297,7 @@
         <p><span class="ph">[Paragraph 3 — wishes for the year ahead.]</span> Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
         <!-- ===== END LETTER ===== -->
         <p class="ps">P.S. Rocky says: "Happy happy happy. Good good good. Fist my bump." ♪</p>
-        <div class="sign">Forever yours,<br>[YOUR NAME]</div>
+        <div class="sign">Forever yours,<br>Manjunath</div>
       </div>
     </div>
   </div>
@@ -348,14 +318,26 @@
 <!-- FINALE -->
 <section class="block" id="finale">
   <div class="reveal">
-    <div class="q">Question: <b>SHUBHUUU</b>, will you be my friend…<br>forever and ever? 💛</div>
     <button class="btn" id="bump2">👊 Fist my bump, forever</button>
   </div>
 </section>
 
 <div class="credits">
-  <div class="rel">Happy Birthday · [DATE] · Amaze</div>
+  <div class="rel">Happy Birthday · 11th December · Amaze</div>
 </div>
+
+<div class="stage">
+      <div class="bubble" id="bubble">Amaze! Amaze! Amaze!</div>
+      <svg id="rocky" viewBox="0 0 400 400" aria-label="Rocky the Eridian inside his crystal cage">
+        <defs><linearGradient id="rk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9803a"/><stop offset=".55" stop-color="#8a5a22"/><stop offset="1" stop-color="#5a3a14"/></linearGradient></defs>
+        <ellipse cx="200" cy="392" rx="110" ry="6" fill="#000" opacity=".35"/>
+        <g id="cageBack"></g>
+
+        <g id="rockyBody" stroke-linecap="round" stroke-linejoin="round"><g id="legs"></g><g id="armL"></g><g id="bodyG"></g><g id="armR"></g></g>
+
+        <g id="cage"></g>
+      </svg>
+    </div>
 
 <script>
 /* ---------- Stars ---------- */
@@ -369,23 +351,78 @@ sizeFx();addEventListener('resize',sizeFx);
     cx.fillStyle=`rgba(255,246,200,${a})`;cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}
   requestAnimationFrame(draw)})();
 
-/* ---------- Crystal cage (irregular polyhedron) ---------- */
+/* ---------- Sketch helpers (hand-drawn, wobbly pencil look) ---------- */
+let _s=21;const RND=()=>(_s=(_s*16807)%2147483647)/2147483647;
+const F=n=>n.toFixed(1),INK='#3a220a';
+function wob(pts,closed,j){
+  let d='';const n=pts.length,m=closed?n:n-1;
+  for(let i=0;i<m;i++){
+    const a=pts[i],b=pts[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,o=(RND()-.5)*j*2;
+    if(i===0)d+=`M${F(a[0]+(RND()-.5)*j)},${F(a[1]+(RND()-.5)*j)}`;
+    d+=` Q${F((a[0]+b[0])/2+nx*o)},${F((a[1]+b[1])/2+ny*o)} ${F(b[0]+(RND()-.5)*j)},${F(b[1]+(RND()-.5)*j)}`;
+  }
+  return d+(closed?'Z':'');
+}
+const inkPath=(pts,closed,j=1.6,col=INK,w=2.6)=>`<path d="${wob(pts,closed,j)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/><path d="${wob(pts,closed,j*1.4)}" fill="none" stroke="${col}" stroke-width="${(w*.5).toFixed(1)}" stroke-linecap="round" opacity=".6"/>`;
+let _cid=0;
+function sketchShape(pts,o={}){
+  const id='sk'+(_cid++),poly=pts.map(p=>F(p[0])+','+F(p[1])).join(' ');
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),w=x1-x0,h=y1-y0;
+  let inner='';
+  if(o.hatch!==false){
+    const step=5.5,span=w+h;
+    for(let t=span*(o.hatchFrom||.42);t<span;t+=step)inner+=`<line x1="${F(x0+t+(RND()-.5)*2)}" y1="${F(y0)}" x2="${F(x0+t-h+(RND()-.5)*2)}" y2="${F(y1)}" stroke="#2b1805" stroke-width="1.1" opacity="${(.22+RND()*.2).toFixed(2)}"/>`;
+    for(let c=w*.6;c<w+10;c+=6)inner+=`<line x1="${F(x0+c)}" y1="${F(y0)}" x2="${F(x0+c+h*.7)}" y2="${F(y1)}" stroke="#2b1805" stroke-width="1" opacity="${(.15+RND()*.15).toFixed(2)}"/>`;
+    for(let i=0,n=Math.round(w*h/230);i<n;i++)inner+=`<circle cx="${F(x0+RND()*w)}" cy="${F(y0+RND()*h)}" r="${(.5+RND()*.9).toFixed(1)}" fill="#2b1805" opacity="${(.2+RND()*.25).toFixed(2)}"/>`;
+    for(let i=0,n=Math.max(2,Math.round(w*h/900));i<n;i++){const hx=x0+RND()*w*.6,hy=y0+RND()*h*.55,l=6+RND()*9;inner+=`<line x1="${F(hx)}" y1="${F(hy)}" x2="${F(hx+l)}" y2="${F(hy-l*.35)}" stroke="#f0c880" stroke-width="1.4" stroke-linecap="round" opacity=".5"/>`}
+  }
+  return `<clipPath id="${id}"><polygon points="${poly}"/></clipPath><polygon points="${poly}" fill="${o.fill||'url(#rk)'}"/><g clip-path="url(#${id})">${inner}</g>`+inkPath(pts,true,o.j||1.5);
+}
+
+/* ---------- Rocky: dark golden stone, pencil-sketch ---------- */
+(function(){
+  const $g=id=>document.getElementById(id);
+  const q=(a,b,w1,w2)=>{const dx=b[0]-a[0],dy=b[1]-a[1],m=Math.hypot(dx,dy),nx=-dy/m,ny=dx/m;return [[a[0]+nx*w1,a[1]+ny*w1],[b[0]+nx*w2,b[1]+ny*w2],[b[0]-nx*w2,b[1]-ny*w2],[a[0]-nx*w1,a[1]-ny*w1]]};
+  const knob=(p,r,n=7)=>Array.from({length:n},(_,i)=>{const t=i/n*6.283+RND()*.4;return [p[0]+Math.cos(t)*r*(.85+RND()*.3),p[1]+Math.sin(t)*r*(.85+RND()*.3)]});
+  const limb=(j,ws)=>{let o='';for(let i=0;i<j.length-1;i++)o+=sketchShape(q(j[i],j[i+1],ws[i],ws[i+1]));for(let i=1;i<j.length;i++)o+=sketchShape(knob(j[i],ws[i]*1.3),{hatchFrom:.3});return o};
+  const claw=(p,ang,len,w)=>sketchShape(q(p,[p[0]+Math.cos(ang)*len,p[1]+Math.sin(ang)*len],w,w*.3),{hatch:false,j:1});
+  const arm=(sh,el,wr)=>{
+    let o=limb([sh,el,wr],[13,11,10])+sketchShape(knob(sh,15));
+    const b=Math.atan2(wr[1]-el[1],wr[0]-el[0]);for(const d of [-.65,0,.65])o+=claw(wr,b+d,24,5.5);
+    return o+sketchShape(knob(wr,10));
+  };
+  $g('legs').innerHTML=limb([[162,246],[122,272],[142,318]],[11,10,8])+limb([[238,246],[278,272],[258,318]],[11,10,8])+limb([[200,250],[200,292],[210,322]],[11,10,8]);
+  $g('armL').innerHTML=arm([152,196],[112,176],[118,122]);
+  $g('armR').innerHTML=arm([248,196],[288,176],[282,122]);
+  const body=[[156,148],[244,148],[252,158],[254,236],[244,248],[156,248],[146,236],[148,158]];
+  $g('bodyG').innerHTML=sketchShape(body,{j:2})
+    +`<path d="${wob([[164,192],[238,186]],false,2)}" fill="none" stroke="${INK}" stroke-width="2" opacity=".6" stroke-linecap="round"/><path d="${wob([[200,154],[197,246]],false,2)}" fill="none" stroke="${INK}" stroke-width="2" opacity=".5" stroke-linecap="round"/>`
+    +`<rect class="vent" x="170" y="158" width="7" height="16" rx="3.5"/><rect class="vent" x="186" y="156" width="7" height="18" rx="3.5"/><rect class="vent" x="206" y="156" width="7" height="18" rx="3.5"/><rect class="vent" x="222" y="158" width="7" height="16" rx="3.5"/>`;
+})();
+
+/* ---------- Crystal cage (irregular polyhedron, sketched) ---------- */
 const CX=200,CY=205;
 const RAD=[170,178,164,176,170,180,166,174,171];
 const V=RAD.map((r,i)=>{const t=-Math.PI/2+i/RAD.length*Math.PI*2+(i%2?.06:-.05);return [CX+Math.cos(t)*r,CY+Math.sin(t)*r]});
 const HUB=[CX+10,CY-14];
 (function(){
-  const pts=V.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
-  document.getElementById('cageBack').innerHTML=`<polygon points="${pts}" fill="rgba(150,140,235,.20)"/><polygon points="${V[0]} ${V[2]} ${V[4]} ${HUB}" fill="rgba(200,190,255,.10)"/>`;
-  const L=(a,b)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`;
-  let e='';
-  for(let i=0;i<V.length;i++)e+=L(V[i],V[(i+1)%V.length]);
-  [0,2,4,5,7].forEach(i=>e+=L(HUB,V[i]));
-  e+=L(V[1],V[5])+L(V[3],V[8])+L(V[2],V[7]);
-  let nodes='';V.concat([HUB]).forEach(p=>nodes+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6"/>`);
-  document.getElementById('cage').innerHTML=
-    `<g stroke="#ffe36a" stroke-width="7" stroke-opacity=".55" filter="url(#blur3)" stroke-linecap="round">${e}</g>`+
-    `<g stroke="#f6e27a" stroke-width="3.4" stroke-linecap="round">${e}</g><g fill="#fff6bd">${nodes}</g>`;
+  const pts=V.map(p=>F(p[0])+','+F(p[1])).join(' ');
+  let hatch='';for(let t=-200;t<440;t+=8)hatch+=`<line x1="${t}" y1="20" x2="${t-150}" y2="400" stroke="#fff6c8" stroke-width="1" opacity="${(.08+RND()*.1).toFixed(2)}"/>`;
+  for(let i=0;i<120;i++)hatch+=`<circle cx="${F(20+RND()*360)}" cy="${F(20+RND()*360)}" r="${(.5+RND()).toFixed(1)}" fill="#fff6c8" opacity="${(.2+RND()*.25).toFixed(2)}"/>`;
+  document.getElementById('cageBack').innerHTML=`<clipPath id="cgclip"><polygon points="${pts}"/></clipPath><polygon points="${pts}" fill="rgba(150,140,235,.22)"/><g clip-path="url(#cgclip)">${hatch}</g>`;
+  const E=[];
+  for(let i=0;i<V.length;i++)E.push([V[i],V[(i+1)%V.length]]);
+  [0,2,4,5,7].forEach(i=>E.push([HUB,V[i]]));
+  E.push([V[1],V[5]],[V[3],V[8]],[V[2],V[7]]);
+  let g='',m='',nodes='';
+  for(const [a,b] of E){
+    const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,ov=()=>3+RND()*6;
+    const A=()=>[a[0]-ux*ov(),a[1]-uy*ov()],B=()=>[b[0]+ux*ov(),b[1]+uy*ov()];
+    g+=`<line x1="${F(a[0])}" y1="${F(a[1])}" x2="${F(b[0])}" y2="${F(b[1])}" stroke="#ffe36a" stroke-width="9" opacity=".14" stroke-linecap="round"/>`;
+    m+=`<path d="${wob([A(),B()],false,2.4)}" fill="none" stroke="#f6e27a" stroke-width="3.2" stroke-linecap="round" opacity=".95"/><path d="${wob([A(),B()],false,3.4)}" fill="none" stroke="#fff3a8" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>`;
+  }
+  V.concat([HUB]).forEach(p=>{const c=Array.from({length:8},(_,i)=>[p[0]+Math.cos(i/8*6.283)*4.5,p[1]+Math.sin(i/8*6.283)*4.5]);nodes+=`<path d="${wob(c,true,.8)}" fill="rgba(255,240,150,.55)" stroke="#fff6bd" stroke-width="1.8"/>`});
+  document.getElementById('cage').innerHTML=g+m+nodes;
 })();
 
 /* ---------- Eridian chord voice ---------- */
@@ -407,8 +444,9 @@ let li=0;
 function say(t){bubble.textContent=t;bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop');
   rocky.classList.remove('talk');void rocky.getBoundingClientRect();rocky.classList.add('talk');setTimeout(()=>rocky.classList.remove('talk'),1000);chord(pick(CH));notes()}
 function notes(){const st=document.querySelector('.stage');for(let i=0;i<3;i++){const n=document.createElement('div');n.className='note';n.textContent=pick(['♪','♫','♬']);n.style.left=(20+Math.random()*60)+'%';n.style.top='35%';n.style.setProperty('--dx',(Math.random()*80-40)+'px');st.appendChild(n);setTimeout(()=>n.remove(),1600)}}
-function startLoop(){setInterval(()=>{li=(li+1)%LINES.length;say(LINES[li])},3800)}
-document.querySelector('.stage').addEventListener('click',()=>{if(window.__dragged)return;li=(li+1)%LINES.length;say(LINES[li])});
+let tickN=0;
+function startLoop(){setInterval(()=>{if((window.__k||0)>.5&&(tickN++%3))return;li=(li+1)%LINES.length;say(LINES[li])},3800)}
+document.querySelector('.stage').addEventListener('click',()=>{if(window.__dragged)return;if((window.__k||0)>.5){bump();return}li=(li+1)%LINES.length;say(LINES[li])});
 
 /* ---------- Gate ---------- */
 let started=false,introDone=false;
@@ -417,8 +455,9 @@ const $=id=>document.getElementById(id);
 async function typeInto(el,text,d=45){for(let i=1;i<=text.length;i++){if(introDone)return;el.textContent=text.slice(0,i);await sleep(d)}}
 function finishIntro(){
   if(introDone)return;introDone=true;
-  $('intro').classList.remove('on');document.body.classList.remove('locked','pre');started=true;
-  chord([392,494,587,784],1.4);setTimeout(()=>say("Amaze! Amaze! Amaze!"),1100);startLoop();
+  $('intro').classList.remove('on');
+  setTimeout(()=>{document.body.classList.remove('locked','pre');started=true;
+    chord([392,494,587,784],1.4);setTimeout(()=>say("Amaze! Amaze! Amaze!"),1100);startLoop()},700);
 }
 async function runIntro(){
   $('intro').classList.add('on');
@@ -431,7 +470,7 @@ async function runIntro(){
   await typeInto($('trans2'),'Amaze. Amaze. Amaze.',60);await sleep(1000);
   finishIntro();
 }
-$('answer').onclick=()=>{$('gate').classList.add('gone');chord([330,415,494],.8);runIntro()};
+$('answer').onclick=function(){this.disabled=true;$('gate').classList.add('gone');chord([330,415,494],.8);setTimeout(runIntro,750)};
 $('skip').onclick=finishIntro;
 
 /* ---------- Fist bump ---------- */
@@ -452,7 +491,7 @@ document.getElementById('bump2').onclick=function(){chord([523,659,784,1047],.7)
 
 /* ---------- Letter ---------- */
 let wished=false,typed=false;
-function unlockSeal(){wished=true;$('sealT').textContent='OPEN TRANSMISSION';$('sealP').textContent='1 message · from [YOUR NAME]';$('seal').classList.remove('locked')}
+function unlockSeal(){wished=true;$('sealT').textContent='OPEN TRANSMISSION';$('sealP').textContent='1 message · from Manjunath';$('seal').classList.remove('locked')}
 async function typeLetter(){
   typed=true;const L=document.querySelector('.letter');
   const tr=["♪ Rocky translates: Amaze.","♪ Rocky translates: Good good good.","♪ Rocky translates: Happy happy happy.","♪ Rocky translates: Friend."];
@@ -505,19 +544,19 @@ $('cake').onclick=cakeClick;$('wishBtn').onclick=cakeClick;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.25});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-/* ---------- Rolling: cage tumbles, Rocky stays upright ---------- */
+/* ---------- Rocky follows you: hero → companion, with drag & throw physics ---------- */
 (function(){
-  const stage=document.querySelector('.stage'),cage=$('cage'),back=$('cageBack'),R=175;
+  const stage=document.querySelector('.stage'),slot=document.querySelector('.stageSlot'),bub=$('bubble'),cage=$('cage'),back=$('cageBack'),R=175;
   const OOF=["Oof!","Amaze!","Bump bump bump!","Whoa whoa whoa!","Careful! Fragile friend!"];
-  const sc=()=>stage.offsetWidth/400,rangeX=()=>Math.max(20,(innerWidth-stage.offsetWidth)/2-8),rangeUp=()=>Math.min(320,Math.max(120,innerHeight*.38));
-  let x=-rangeX(),y=0,vx=320,vy=0,rot=0,px=x,drag=false,sx=0,sy=0,ox=0,oy=0,hist=[],idle=0,lastHit=0,last=performance.now();
-  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),sm=t=>t*t*(3-2*t),lerp=(a,b,t)=>a+(b-a)*t;
+  let x=0,y=0,vx=320,vy=0,rot=0,px=0,drag=false,sx=0,sy=0,ox=0,oy=0,hist=[],idle=0,lastHit=0,last=performance.now(),first=true,cw=0,rx=100;
+  const rangeUp=()=>Math.min(320,Math.max(120,innerHeight*.38));
   function hit(s){const n=performance.now();if(started&&s>420&&n-lastHit>1400){lastHit=n;say(pick(OOF))}}
   stage.addEventListener('pointerdown',e=>{drag=true;window.__dragged=false;sx=e.clientX;sy=e.clientY;ox=x;oy=y;hist=[];vx=vy=0;try{stage.setPointerCapture(e.pointerId)}catch(_){}});
   stage.addEventListener('pointermove',e=>{
     if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;
     if(Math.hypot(dx,dy)>6)window.__dragged=true;if(!window.__dragged)return;
-    x=clamp(ox+dx,-rangeX(),rangeX());y=clamp(oy+dy,-rangeUp(),0);
+    x=clamp(ox+dx,-rx,rx);y=clamp(oy+dy,-rangeUp(),0);
     const n=performance.now();hist.push([n,x,y]);hist=hist.filter(h=>h[0]>n-100);
   });
   const end=()=>{
@@ -532,9 +571,20 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
   function tick(now){
     const dt=Math.min(.033,(now-last)/1000);last=now;
+    // --- layout: big in the hero, small companion once you scroll ---
+    const sr=slot.getBoundingClientRect(),k=sm(clamp(scrollY/(innerHeight*.7),0,1));window.__k=k;
+    const wH=sr.width,wC=Math.min(150,innerWidth*.34),w=lerp(wH,wC,k),pt=lerp(40,24,k),h=w+pt;
+    if(Math.abs(w-cw)>.2){cw=w;stage.style.width=w+'px'}
+    stage.style.setProperty('--pt',pt.toFixed(1)+'px');
+    stage.style.setProperty('--bf',lerp(33,19,k).toFixed(1)+'px');
+    stage.style.setProperty('--bw',lerp(440,230,k).toFixed(0)+'px');
+    const cx=lerp(sr.left+wH/2,innerWidth/2,k),gy=lerp(sr.bottom,innerHeight-8,k);
+    rx=Math.max(20,(innerWidth-w)/2-8);
+    if(first){first=false;x=-rx;px=x}
+    // --- physics ---
     if(!drag){
       vy+=1800*dt;x+=vx*dt;y+=vy*dt;
-      const rx=rangeX(),up=rangeUp();
+      const up=rangeUp();
       if(x>rx){x=rx;hit(Math.abs(vx));vx=-Math.abs(vx)*.75}
       if(x<-rx){x=-rx;hit(Math.abs(vx));vx=Math.abs(vx)*.75}
       if(y<-up){y=-up;if(vy<0){hit(Math.abs(vy));vy=-vy*.5}}
@@ -544,12 +594,21 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
         if(idle>1.2){idle=0;const toward=x>rx*.6?-1:x<-rx*.6?1:(Math.random()<.5?-1:1);vx=toward*(160+Math.random()*140)}
       }else idle=0;
     }
-    rot+=(x-px)/(R*sc());px=x;
-    stage.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+    rot+=(x-px)/(R*(w/400));px=x;
+    stage.style.transform=`translate(${(cx-w/2+x).toFixed(1)}px,${(gy-h+y).toFixed(1)}px)`;
     const r=`rotate(${(rot*180/Math.PI).toFixed(2)}deg)`;cage.style.transform=r;back.style.transform=r;
+    // keep the speech bubble on-screen
+    const c=cx+x,bw=bub.offsetWidth;let sh=0;
+    if(c-bw/2<8)sh=8-(c-bw/2);else if(c+bw/2>innerWidth-8)sh=innerWidth-8-(c+bw/2);
+    bub.style.setProperty('--sh',sh.toFixed(1)+'px');
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+  // Rocky comments as you reach each part of the page
+  const CUES={wish:"Make a wish! Light the candles!",letter:"A message for you! Open open open!",memories:"Look look look! Amaze photos!",finale:"One last fist bump! Forever!"};
+  const seen={};
+  const cueIO=new IntersectionObserver(es=>es.forEach(e=>{const i=e.target.id;if(e.isIntersecting&&!seen[i]&&started){seen[i]=1;say(CUES[i])}}),{threshold:.45});
+  Object.keys(CUES).forEach(id=>{const el=document.getElementById(id);if(el)cueIO.observe(el)});
 })();
 </script>
 </body>
