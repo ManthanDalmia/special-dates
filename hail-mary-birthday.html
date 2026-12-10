@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy Birthday SHUBHUUU — Hail Mary</title>
+<title>Mwaaah</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600&family=Space+Grotesk:wght@400;600;700&family=Gaegu:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -296,7 +296,6 @@
         <p>I miss you so muchhh and i missss us in ahmedabad a lot. I love youuuuu i loved our time there a lot, wanting it again so badly. i love seeing you happy , i love seeing your smile. Anything anytime for my baby’s healing smile. You were soo sooo cute when you were watching fishes, penguins, and sharks in ambd. It wasss sooo funnnnn! i loved spending each and every sec there w you, I loved you campus and i love knowing that you are in mica and it feels so good that all the  hardwork you put last year has taken you here, I know there is a lot more to come and there will be greater things you will achieve and i can ’t wait see all of those w you and be there w you in those. Shubhi Dixit, I got you in everything and everytime that has to come, i will try my fullest. I love you, Enjoy your day to the fullest and masti nhi rukni chaiyeee, meet me soon, hope you like the plant and the Tubbu SoftToy and other gifts that has yet to come, I hope rocky wasn’t bothering you hehee.</p>
         <p>Amaze, Amaze, Amaze<br>Happiest birthday love<br>💌🧿💕🪬</p>
         <!-- ===== END LETTER ===== -->
-        <p class="ps">P.S. Rocky says: "Happy happy happy. Good good good. Fist my bump." ♪</p>
         <div class="sign">Forever yours,<br>Manjunath</div>
       </div>
     </div>
@@ -305,13 +304,19 @@
 
 <!-- PHOTOS -->
 <section class="block" id="memories">
-  <h2 class="reveal">Mission Log</h2>
-  <p class="sub reveal">Evidence of amaze, collected over time</p>
   <div class="photos reveal">
     <!-- Swap the .img div content with <img src="p_photos/FILE.jpeg" alt=""> -->
     <div class="polaroid"><div class="img"><img src="phm_images/CAD95D35-C12E-42CF-9AAE-3B3A393273E9_1_105_c.jpeg" alt="" style="object-position:50% 60%"></div><span>friends since forever</span></div>
     <div class="polaroid"><div class="img"><img src="phm_images/A8D7E078-653B-4C0D-B20B-4DB761A0677C_4_5005_c.jpeg" alt=""></div><span>good good good</span></div>
     <div class="polaroid"><div class="img"><img src="phm_images/6B60E1EC-B97F-4573-ADB0-DC501E744642_1_105_c.jpeg" alt="" style="object-position:60% 50%"></div><span>amaze amaze amaze</span></div>
+  </div>
+</section>
+
+<!-- PLAYLIST -->
+<section class="block" id="playlist">
+  <div class="reveal" style="text-align:center">
+    <div style="font:700 2.2rem 'Gaegu',cursive;color:var(--gold);margin-bottom:6px">Songs that remind me of you, us 🎧</div>
+    <a class="btn" href="https://open.spotify.com/playlist/2aHNB8ir9tfE0SPbpTUOsu?si=f26b6d5c6e074a96&pt=6d703767d3fb81f1e165b35f83c0ef7c" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin-top:12px">▶ Open on Spotify</a>
   </div>
 </section>
 
@@ -497,8 +502,6 @@ let wished=false,typed=false;
 function unlockSeal(){wished=true;$('sealT').textContent='OPEN TRANSMISSION';$('sealP').textContent='1 message · from Manjunath';$('seal').classList.remove('locked')}
 async function typeLetter(){
   typed=true;const L=document.querySelector('.letter');
-  const tr=["♪ Rocky translates: Amaze.","♪ Rocky translates: Good good good.","♪ Rocky translates: Happy happy happy.","♪ Rocky translates: Friend."];
-  L.querySelectorAll('p:not(.ps)').forEach((p,i)=>{const d=document.createElement('div');d.className='rk';d.textContent=tr[i%tr.length];p.after(d)});
   L.style.minHeight=L.offsetHeight+'px';
   const w=document.createTreeWalker(L,NodeFilter.SHOW_TEXT),nodes=[];
   while(w.nextNode()){const n=w.currentNode;if(n.nodeValue.trim())nodes.push([n,n.nodeValue])}
