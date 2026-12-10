@@ -450,13 +450,16 @@ document.querySelector('.stage').addEventListener('click',()=>{if(window.__dragg
 
 /* ---------- Gate ---------- */
 let started=false,introDone=false;
+function toTop(){window.scrollTo({top:0,left:0,behavior:'instant'})}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+toTop();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const $=id=>document.getElementById(id);
 async function typeInto(el,text,d=45){for(let i=1;i<=text.length;i++){if(introDone)return;el.textContent=text.slice(0,i);await sleep(d)}}
 function finishIntro(){
   if(introDone)return;introDone=true;
   $('intro').classList.remove('on');
-  setTimeout(()=>{document.body.classList.remove('locked','pre');started=true;
+  setTimeout(()=>{toTop();document.body.classList.remove('locked','pre');started=true;
     chord([392,494,587,784],1.4);setTimeout(()=>say("Amaze! Amaze! Amaze!"),1100);startLoop()},700);
 }
 async function runIntro(){
@@ -470,7 +473,7 @@ async function runIntro(){
   await typeInto($('trans2'),'Amaze. Amaze. Amaze.',60);await sleep(1000);
   finishIntro();
 }
-$('answer').onclick=function(){this.disabled=true;$('gate').classList.add('gone');chord([330,415,494],.8);setTimeout(runIntro,750)};
+$('answer').onclick=function(){this.disabled=true;toTop();$('gate').classList.add('gone');chord([330,415,494],.8);setTimeout(runIntro,750)};
 $('skip').onclick=finishIntro;
 
 /* ---------- Fist bump ---------- */
